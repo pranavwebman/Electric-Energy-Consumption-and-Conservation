@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric Energy, Joule Heating &amp; Conservation — Study Guide</title>
+<meta name="description" content="An interactive study guide on electric energy consumption, Joule heating, electric power, the kilowatt-hour and energy conservation.">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --serif: 'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --sans: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono: ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+
+  --bg:#f4f1e9;
+  --bg-2:#ece7db;
+  --surface:#fffdf7;
+  --surface-2:#f8f5ec;
+  --ink:#1b1a17;
+  --ink-2:#3d3a33;
+  --muted:#736b5c;
+  --line:#d8d1c0;
+  --line-strong:#b9b09b;
+  --accent:#b7410e;
+  --accent-soft:#f7e4d7;
+  --teal:#0e5257;
+  --teal-soft:#dceae8;
+  --gold:#96700f;
+  --shadow: 0 1px 2px rgba(27,26,23,.05), 0 10px 28px -16px rgba(27,26,23,.35);
+}
+[data-theme="dark"]{
+  --bg:#131211;
+  --bg-2:#0d0c0b;
+  --surface:#1b1a17;
+  --surface-2:#211f1b;
+  --ink:#f0ece2;
+  --ink-2:#d8d2c4;
+  --muted:#a49b8c;
+  --line:#332f28;
+  --line-strong:#4a443a;
+  --accent:#e2804d;
+  --accent-soft:#3a241a;
+  --teal:#63c4b9;
+  --teal-soft:#12302f;
+  --gold:#d9a93f;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -16px rgba(0,0,0,.9);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  transition:background .25s ease,color .25s ease;
+}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.14;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2.1rem,4.6vw,3.35rem)}
+h2{font-size:clamp(1.45rem,2.8vw,2rem)}
+h3{font-size:1.16rem;line-height:1.3}
+h4{font-size:1rem;line-height:1.35}
+p{margin:0 0 1em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+strong{font-weight:650;color:var(--ink)}
+code,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.small{font-size:.83rem}
+.muted{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+
+/* ============================================================
+   PROGRESS + LAYOUT
+   ============================================================ */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:120}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .08s linear}
+
+.wrap{
+  display:grid;
+  grid-template-columns:252px minmax(0,1fr);
+  gap:56px;
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 34px;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar-inner{
+  position:sticky;top:0;max-height:100vh;overflow-y:auto;
+  padding:30px 0 30px;display:flex;flex-direction:column;gap:26px;
+  scrollbar-width:thin;
+}
+.brand{display:block;text-decoration:none;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand-title{
+  display:block;font-family:var(--serif);font-size:1.18rem;line-height:1.15;letter-spacing:-.02em;
+  border-left:3px solid var(--accent);padding-left:11px;
+}
+.brand-sub{
+  display:block;font-family:var(--mono);font-size:.63rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);margin-top:6px;padding-left:14px;
+}
+.toc{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--line);padding-top:14px}
+.toc a{
+  display:flex;gap:10px;align-items:baseline;
+  padding:7px 8px 7px 10px;color:var(--ink-2);font-size:.845rem;line-height:1.35;
+  border-left:2px solid transparent;border-radius:0 2px 2px 0;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.toc a span{font-family:var(--mono);font-size:.66rem;color:var(--muted);min-width:16px;letter-spacing:.04em}
+.toc a:hover{background:var(--surface-2);text-decoration:none;color:var(--ink)}
+.toc a.active{background:var(--accent-soft);border-left-color:var(--accent);color:var(--ink);font-weight:600}
+.toc a.active span{color:var(--accent)}
+.sidebar-foot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.sidebar-foot .totop{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-left:auto;
+}
+.sidebar-foot .totop:hover{color:var(--accent);text-decoration:none}
+
+/* ============================================================
+   BUTTONS / CONTROLS
+   ============================================================ */
+.btn{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;
+  background:transparent;color:var(--ink);border:1px solid var(--line-strong);
+  padding:8px 13px;border-radius:2px;cursor:pointer;line-height:1;
+  transition:background .15s,color .15s,border-color .15s,transform .08s;
+}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:hover{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-sm{padding:6px 10px;font-size:.63rem}
+.btn-accent{border-color:var(--accent);color:var(--accent)}
+.btn-accent:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+input[type="range"]{accent-color:var(--accent);width:100%;height:22px;cursor:pointer;background:transparent}
+input[type="number"],input[type="text"],select{
+  font-family:var(--mono);font-size:.82rem;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:2px;padding:6px 8px;width:100%;
+}
+input[type="number"]:focus,input[type="text"]:focus,select:focus{
+  outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);
+}
+input[type="checkbox"]{accent-color:var(--accent);width:17px;height:17px;cursor:pointer;flex:none}
+
+/* ============================================================
+   MAIN / SECTIONS
+   ============================================================ */
+main{padding:0 0 120px;min-width:0;max-width:880px}
+section{padding-top:64px;scroll-margin-top:24px}
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sec-num{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--accent);
+  border-top:2px solid var(--accent);padding-top:7px;margin-top:6px;flex:none;
+}
+.sec-head h2{flex:1}
+.lede{font-size:1.06rem;color:var(--ink-2)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding-top:52px}
+.eyebrow{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+.hero h1{max-width:16ch;margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-lede{font-size:1.1rem;color:var(--ink-2);max-width:56ch;margin-bottom:28px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start;margin-top:8px}
+.specimen{
+  background:var(--surface);border:1px solid var(--line);border-radius:3px;
+  padding:22px 22px 20px;box-shadow:var(--shadow);
+}
+.specimen .label{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;
+}
+.specimen .big{
+  font-family:var(--serif);font-size:1.9rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px;
+}
+.specimen .big sup{font-size:.62em}
+.specimen ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.specimen li{
+  font-family:var(--mono);font-size:.78rem;color:var(--ink-2);
+  display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px;
+}
+.specimen li span:last-child{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:16px 14px 16px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0;padding-right:0}
+.stat b{display:block;font-family:var(--mono);font-size:1rem;color:var(--accent);letter-spacing:-.01em}
+.stat span{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+
+/* ============================================================
+   CARDS / CALLOUTS
+   ============================================================ */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:20px 22px}
+.card + .card{margin-top:14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pull{
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:16px 20px;border-radius:0 3px 3px 0;margin:22px 0;
+}
+.pull p:last-child{margin-bottom:0}
+.pull .kicker{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;display:block;
+}
+.law{
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);
+  border-radius:0 3px 3px 0;padding:22px 24px;margin:24px 0;
+}
+.law .eq{
+  font-family:var(--mono);font-size:1.55rem;letter-spacing:.01em;color:var(--ink);
+  margin:10px 0 14px;display:block;
+}
+.law .eq b{color:var(--teal)}
+.badge{
+  display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 8px;border-radius:2px;background:var(--teal-soft);color:var(--teal);border:1px solid transparent;
+  white-space:nowrap;
+}
+.badge.accent{background:var(--accent-soft);color:var(--accent)}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+thead th{
+  text-align:left;font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);font-weight:400;padding:0 12px 9px 0;border-bottom:1px solid var(--line-strong);
+}
+tbody td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+
+/* appliance table */
+#applianceTable tbody tr.appliance{cursor:pointer;transition:background .14s}
+#applianceTable tbody tr.appliance:hover{background:var(--surface-2)}
+#applianceTable tbody tr.appliance:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#applianceTable tbody tr.appliance.active{background:var(--accent-soft)}
+#applianceTable tbody tr.appliance.active td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+#applianceTable tbody tr.appliance td:first-child{padding-left:12px}
+#applianceTable .ap-name{font-weight:650}
+.detail-panel{
+  margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:3px;
+  padding:20px 22px;min-height:132px;
+}
+.dp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chain-node{
+  font-family:var(--mono);font-size:.72rem;padding:5px 10px;border:1px solid var(--line);
+  border-radius:2px;background:var(--surface-2);color:var(--ink-2);
+}
+.chain-node.is-key{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .chain-node.is-key{color:#1b1a17}
+.chain-arrow{color:var(--muted);font-size:.8rem}
+
+/* ============================================================
+   RESISTIVITY CHART
+   ============================================================ */
+.res-chart{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.res-row{display:grid;grid-template-columns:104px 1fr 92px;align-items:center;gap:12px}
+.res-name{font-family:var(--mono);font-size:.73rem;color:var(--ink-2);text-align:right}
+.res-track{background:var(--surface-2);border-radius:2px;height:22px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.res-fill{height:100%;background:var(--teal);opacity:.55;transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.res-row.is-nichrome .res-fill{background:var(--accent);opacity:1}
+.res-row.is-nichrome .res-name{color:var(--accent);font-weight:700}
+.res-val{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.res-row.is-nichrome .res-val{color:var(--accent)}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tab{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  padding:8px 12px;border-radius:2px;cursor:pointer;transition:all .15s;
+}
+.tab:hover{border-color:var(--line-strong);color:var(--ink)}
+.tab.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab-panel{display:none;animation:fadeIn .25s ease}
+.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   DEMO (paper singe)
+   ============================================================ */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:20px 22px;margin-top:18px}
+.wires{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+.wire{display:flex;flex-direction:column;gap:9px}
+.wire-label{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wire-bar{
+  height:12px;border-radius:2px;position:relative;
+  background:linear-gradient(180deg,var(--line-strong),var(--muted));
+}
+.wire-bar.ni{background:linear-gradient(180deg,#c7b49a,#7c6a52)}
+.strip{
+  height:26px;border-radius:1px;background:var(--surface-2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.6rem;color:var(--muted);letter-spacing:.08em;
+  transition:background .9s ease, color .9s ease, transform .9s ease, opacity .9s ease;
+}
+.strip.burnt{
+  background:#2a221b;color:#8a7a68;transform:scaleY(.55) rotate(-1.2deg);
+  box-shadow:0 0 0 1px #2a221b, 0 0 22px -4px rgba(183,65,14,.75);
+}
+.demo-cap{font-family:var(--mono);font-size:.74rem;color:var(--muted);min-height:1.4em;margin:0}
+
+/* ============================================================
+   SCALE VISUALISER
+   ============================================================ */
+.scale-wrap{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:8px}
+.scale-out{
+  font-family:var(--mono);font-size:2.4rem;line-height:1;color:var(--accent);letter-spacing:-.03em;
+  min-width:120px;transition:color .2s;
+}
+.scale-out small{display:block;font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.scale-bar-track{height:34px;background:var(--surface-2);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.scale-bar-fill{height:100%;width:11.11%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .35s cubic-bezier(.2,.7,.3,1)}
+
+/* ============================================================
+   JOULE LAB
+   ============================================================ */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.lab-head{
+  padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;
+  align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface-2);
+}
+.lab-head h3{font-size:.95rem}
+.lab-head .badge{background:transparent;border:1px solid var(--line-strong);color:var(--muted)}
+.lab-body{display:grid;grid-template-columns:300px 1fr;gap:0}
+.lab-controls{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ctrl label b{color:var(--ink);font-size:.95rem;letter-spacing:0;text-transform:none}
+.lab-out{padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.heat-read{font-family:var(--mono);font-size:2.1rem;line-height:1;color:var(--accent);letter-spacing:-.03em}
+.heat-read small{font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin-top:7px}
+.eq-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.eq-row{
+  display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.76rem;
+  color:var(--ink-2);flex-wrap:wrap;
+}
+.eq-row .eq-k{color:var(--muted)}
+.eq-row .eq-v{color:var(--accent);font-weight:700}
+.gauge{height:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.gauge-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--accent));transition:width .3s}
+.gauge-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid-line{stroke:var(--line);stroke-width:1}
+.chart .axis-text{fill:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.06em}
+.chart .curve{fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.chart .curve-area{fill:var(--teal);opacity:.08}
+.chart .marker{fill:var(--accent)}
+.chart .marker-ring{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+
+/* ============================================================
+   DERIVATION
+   ============================================================ */
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{
+  counter-increment:step;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line);
+}
+.steps li:last-child{border-bottom:0}
+.steps li::before{
+  content:counter(step,decimal-leading-zero);position:absolute;left:0;top:15px;
+  font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.08em;
+  border-top:1px solid var(--accent);padding-top:4px;width:30px;
+}
+.steps .formula{
+  display:block;font-family:var(--mono);font-size:.9rem;color:var(--ink);margin-top:6px;
+  background:var(--surface-2);border-left:2px solid var(--teal);padding:8px 12px;border-radius:0 2px 2px 0;
+  overflow-x:auto;white-space:nowrap;
+}
+
+/* ============================================================
+   RATING DECODER
+   ============================================================ */
+.rating-label{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:22px;
+  background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:3px;justify-content:center;
+}
+.rating-part{
+  font-family:var(--mono);font-size:1.15rem;letter-spacing:.02em;padding:8px 16px;
+  background:var(--surface);border:1px solid var(--line);border-radius:2px;cursor:pointer;
+  transition:all .16s;color:var(--ink);position:relative;
+}
+.rating-part:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.rating-part.active{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .rating-part.active{color:#1b1a17}
+.rating-out{margin-top:16px;min-height:70px;font-size:.92rem;color:var(--ink-2)}
+.rating-out b{color:var(--ink)}
+
+/* ============================================================
+   WATT BARS
+   ============================================================ */
+.watt-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.watt-row{display:grid;grid-template-columns:96px 1fr 72px;gap:12px;align-items:center}
+.watt-name{font-size:.82rem;color:var(--ink-2)}
+.watt-track{height:20px;background:var(--surface-2);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.watt-fill{height:100%;background:var(--teal);opacity:.6;transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.watt-val{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-align:right}
+
+/* ============================================================
+   PROBLEMS
+   ============================================================ */
+.problem{border:1px solid var(--line);border-radius:3px;background:var(--surface);margin-bottom:12px;overflow:hidden}
+.problem-btn{
+  width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;
+  background:transparent;border:0;padding:16px 18px;cursor:pointer;color:var(--ink);
+  font-family:inherit;font-size:.95rem;line-height:1.45;transition:background .14s;
+}
+.problem-btn:hover{background:var(--surface-2)}
+.problem-btn .p-num{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.08em;flex:none;padding-top:3px;border-top:1px solid var(--accent);margin-top:2px}
+.problem-btn .p-title{flex:1}
+.problem-btn .p-chev{flex:none;font-family:var(--mono);color:var(--muted);transition:transform .22s;font-size:.85rem;margin-top:1px}
+.problem.open .p-chev{transform:rotate(90deg);color:var(--accent)}
+.solution{display:none;padding:0 18px 18px 18px;border-top:1px solid var(--line)}
+.problem.open .solution{display:block;animation:fadeIn .22s ease}
+.sol-block{margin-top:14px}
+.sol-block .k{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:5px;
+}
+.sol-block .v{font-family:var(--mono);font-size:.84rem;color:var(--ink-2);line-height:1.75}
+.sol-block .v b{color:var(--accent)}
+.sol-sub{border-left:2px solid var(--line);padding-left:14px;margin-top:12px}
+
+/* ============================================================
+   AUDIT CALCULATOR
+   ============================================================ */
+.audit{background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:18px}
+.audit-head{padding:16px 20px;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.audit-head h3{font-size:.95rem}
+.audit table{min-width:600px}
+.audit td{padding:8px 10px 8px 0;vertical-align:middle}
+.audit tbody td input{padding:5px 7px;font-size:.78rem}
+.audit .calc{font-family:var(--mono);font-size:.8rem;color:var(--ink-2);text-align:right;white-space:nowrap}
+.audit .del{
+  background:transparent;border:1px solid var(--line);color:var(--muted);width:24px;height:24px;
+  border-radius:2px;cursor:pointer;line-height:1;font-size:.9rem;transition:all .14s;
+}
+.audit .del:hover{border-color:var(--accent);color:var(--accent)}
+.audit tfoot td{
+  padding:11px 10px 11px 0;border-top:1px solid var(--line-strong);
+  font-family:var(--mono);font-size:.82rem;text-align:right;color:var(--ink);
+}
+.audit tfoot td:first-child{text-align:left;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.audit tfoot .total{color:var(--accent);font-weight:700;font-size:.95rem}
+.rate-row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.rate-row label{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.rate-row input[type=range]{flex:1;min-width:140px}
+.rate-val{font-family:var(--mono);font-size:.9rem;color:var(--accent);min-width:74px;text-align:right}
+
+/* ============================================================
+   CHECKLIST
+   ============================================================ */
+.checklist{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--surface)}
+.checklist label{
+  display:flex;gap:13px;align-items:flex-start;padding:13px 18px;cursor:pointer;
+  border-bottom:1px solid var(--line);font-size:.9rem;color:var(--ink-2);transition:background .14s;
+}
+.checklist label:last-child{border-bottom:0}
+.checklist label:hover{background:var(--surface-2)}
+.checklist input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent)}
+.check-count{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-top:12px;
+}
+.check-count b{color:var(--accent)}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+.quiz{border:1px solid var(--line);border-radius:3px;background:var(--surface);overflow:hidden}
+.quiz-item{padding:20px 22px;border-bottom:1px solid var(--line)}
+.quiz-item:last-child{border-bottom:0}
+.quiz-q{font-size:.95rem;margin-bottom:13px;display:flex;gap:11px}
+.quiz-q .q-n{font-family:var(--mono);font-size:.66rem;color:var(--accent);flex:none;padding-top:4px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{
+  text-align:left;font-family:inherit;font-size:.84rem;padding:9px 13px;border:1px solid var(--line);
+  background:var(--surface-2);border-radius:2px;cursor:pointer;color:var(--ink-2);
+  transition:all .14s;line-height:1.4;
+}
+.opt:hover:not(:disabled){border-color:var(--ink);color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.correct{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);font-weight:650}
+.opt.wrong{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);text-decoration:line-through}
+.quiz-why{
+  margin-top:12px;font-size:.83rem;color:var(--muted);border-left:2px solid var(--line);
+  padding-left:12px;display:none;
+}
+.quiz-why.show{display:block;animation:fadeIn .22s ease}
+.quiz-foot{padding:15px 22px;background:var(--surface-2);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.quiz-score{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.quiz-score b{color:var(--accent);font-size:1rem}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-foot{
+  border-top:1px solid var(--line);margin-top:80px;padding:30px 0 60px;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1020px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 26px}
+  .sidebar-inner{position:static;max-height:none;padding:22px 0 6px;gap:16px;border-bottom:1px solid var(--line)}
+  .toc{flex-direction:row;flex-wrap:wrap;gap:6px;border-top:0;padding-top:0}
+  .toc a{border-left:0;border:1px solid var(--line);border-radius:2px;padding:6px 10px;font-size:.75rem;background:var(--surface)}
+  .toc a.active{background:var(--accent-soft);border-color:var(--accent)}
+  .toc a span{display:none}
+  .sidebar-foot{border-top:0;padding-top:0}
+  main{max-width:none}
+  section{padding-top:52px}
+}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .lab-body{grid-template-columns:1fr}
+  .lab-controls{border-right:0;border-bottom:1px solid var(--line)}
+  .grid-3{grid-template-columns:1fr}
+  .quiz-opts{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--line);padding:14px 0}
+  .stat:nth-child(odd){border-right:1px solid var(--line);padding-right:12px}
+  .stat:nth-last-child(-n+2){border-bottom:0}
+  .grid-2{grid-template-columns:1fr}
+  .wires{grid-template-columns:1fr}
+  .res-row{grid-template-columns:78px 1fr 74px;gap:8px}
+  .res-name{font-size:.66rem}
+  .scale-wrap{grid-template-columns:1fr}
+  .scale-out{font-size:2rem}
+  .problem-btn{font-size:.9rem;padding:14px}
+  .rating-part{font-size:.95rem;padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="wrap">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-title">Electric Energy</span>
+        <span class="brand-sub">Joule heating &amp; conservation</span>
+      </a>
+
+      <nav class="toc" aria-label="Table of contents">
+        <a href="#s1"><span>01</span>Energy transformations</a>
+        <a href="#s2"><span>02</span>Heating effect &amp; elements</a>
+        <a href="#s3"><span>03</span>Factors &amp; Joule's law</a>
+        <a href="#s4"><span>04</span>The Joule lab</a>
+        <a href="#s5"><span>05</span>Power &amp; ratings</a>
+        <a href="#s6"><span>06</span>The kilowatt-hour</a>
+        <a href="#s7"><span>07</span>Worked problems</a>
+        <a href="#s8"><span>08</span>Crisis, solar, conservation</a>
+        <a href="#s9"><span>09</span>Self-check</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-sm" id="themeBtn" type="button">Dark mode</button>
+        <a class="totop" href="#top">&uarr; Top</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main id="top">
+
+    <!-- ---------- HERO ---------- -->
+    <header class="hero">
+      <div class="eyebrow">Physics &middot; Electricity &amp; Energy</div>
+      <h1>Electric Energy, <em>Joule</em> Heating &amp; Conservation</h1>
+      <p class="hero-lede">
+        A working reference to how household appliances convert electric energy, why a
+        nichrome coil glows red, how much heat a current actually produces, and what a
+        &ldquo;unit&rdquo; on your electricity bill really means.
+      </p>
+
+      <div class="hero-grid">
+        <div>
+          <p class="muted small" style="margin-bottom:0">
+            Nine sections &middot; ten worked problems &middot; five live calculators &middot; one self-check.
+            Everything below is interactive &mdash; drag a slider, tap a table row, run the
+            experiments yourself.
+          </p>
+        </div>
+        <div class="specimen">
+          <div class="label">Central relation</div>
+          <div class="big">H = I<sup>2</sup>Rt</div>
+          <ul>
+            <li><span>H = V I t</span><span>equivalent</span></li>
+            <li><span>H = (V<sup>2</sup>/R) t</span><span>equivalent</span></li>
+            <li><span>1 unit</span><span>3.6 &times; 10<sup>6</sup> J</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>H = I&sup2;Rt</b><span>Joule's law</span></div>
+        <div class="stat"><b>3.6 MJ</b><span>in one kWh</span></div>
+        <div class="stat"><b>100 &times; 10&#8315;&#8312;</b><span>Nichrome &rho; (&Omega;m)</span></div>
+        <div class="stat"><b>CIAL</b><span>first solar airport</span></div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         SECTION 01
+         ============================================================ -->
+    <section id="s1">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Fundamental energy transformations in household appliances</h2>
+      </div>
+
+      <h3 style="margin-bottom:10px">Domestic consumption and efficiency</h3>
+      <p>
+        In modern households, numerous appliances rely on electrical energy to perform daily
+        functions. Unnecessary usage of devices &mdash; such as leaving fans or light bulbs running
+        in unoccupied rooms &mdash; leads directly to increased domestic electricity bills and
+        energy waste. Minimising waste through mindful consumption is essential for both
+        household budgeting and environmental sustainability.
+      </p>
+
+      <h3 style="margin:26px 0 10px">The concept of the &ldquo;effect of electric current&rdquo;</h3>
+      <p>
+        Electrical appliances act as <strong>energy converters</strong>. When supplied with electric
+        energy, an appliance transforms it into one or more other forms of energy &mdash; light, heat,
+        mechanical or sound.
+      </p>
+      <p>
+        Appliances are designed with a specific operational purpose. The useful form of energy into
+        which an appliance <em>mainly</em> converts electric energy is defined as the
+        <strong>effect of electric current</strong> utilised by that appliance.
+      </p>
+
+      <div class="pull">
+        <span class="kicker">Worked illustration</span>
+        <p>
+          When a mixie operates, it converts electric energy into mechanical energy and sound energy.
+          Because its intended functional output is mixing and grinding through mechanical rotation,
+          its primary effect is the <strong>mechanical effect</strong> of electric current, while the
+          accompanying sound energy is an incidental conversion.
+        </p>
+      </div>
+
+      <h3 style="margin:26px 0 12px">Appliance energy conversion &amp; effects</h3>
+      <p class="small muted" style="margin-bottom:12px">Tap any row to inspect its conversion chain.</p>
+
+      <div class="table-scroll">
+        <table id="applianceTable">
+          <thead>
+            <tr>
+              <th>Appliance</th>
+              <th>Primary function</th>
+              <th>Energy conversion</th>
+              <th>Principal effect</th>
+            </tr>
+          </thead>
+          <tbody id="applianceBody">
+            <tr class="appliance" data-key="tube" tabindex="0">
+              <td class="ap-name">Tube light</td>
+              <td>Illuminating spaces</td>
+              <td class="mono small">Electric &rarr; Light (+ Heat)</td>
+              <td><span class="badge">Lighting</span></td>
+            </tr>
+            <tr class="appliance" data-key="kettle" tabindex="0">
+              <td class="ap-name">Electric kettle</td>
+              <td>Heating water</td>
+              <td class="mono small">Electric &rarr; Heat</td>
+              <td><span class="badge accent">Heating</span></td>
+            </tr>
+            <tr class="appliance" data-key="mixie" tabindex="0">
+              <td class="ap-name">Mixie</td>
+              <td>Grinding and mixing food</td>
+              <td class="mono small">Electric &rarr; Mechanical + Sound</td>
+              <td><span class="badge">Mechanical</span></td>
+            </tr>
+            <tr class="appliance" data-key="iron" tabindex="0">
+              <td class="ap-name">Electric iron</td>
+              <td>Pressing clothes / heating</td>
+              <td class="mono small">Electric &rarr; Heat</td>
+              <td><span class="badge accent">Heating</span></td>
+            </tr>
+            <tr class="appliance" data-key="fan" tabindex="0">
+              <td class="ap-name">Fan</td>
+              <td>Circulating air</td>
+              <td class="mono small">Electric &rarr; Mechanical (+ Sound)</td>
+              <td><span class="badge">Mechanical</span></td>
+            </tr>
+            <tr class="appliance" data-key="led" tabindex="0">
+              <td class="ap-name">LED bulb</td>
+              <td>Illuminating spaces</td>
+              <td class="mono small">Electric &rarr; Light</td>
+              <td><span class="badge">Lighting</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="detail-panel" id="applianceDetail">
+        <p class="muted" style="margin:0">Select any appliance above to see how it converts energy.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02
+         ============================================================ -->
+    <section id="s2">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>The heating effect of electric current &amp; heating elements</h2>
+      </div>
+
+      <h3 style="margin-bottom:10px">Joule heating</h3>
+      <p>
+        The process by which heat energy is produced when electricity flows through a conductor is
+        known as <strong>Joule heating</strong> or <strong>Ohmic heating</strong>. Appliances designed
+        specifically to convert electric energy primarily into heat energy are categorised as
+        <em>electric heating appliances</em> &mdash; electric irons, electric heaters and electric kettles
+        among them.
+      </p>
+      <p>
+        The core operational component within these appliances responsible for generating thermal
+        energy is the <strong>heating element</strong>, or heating coil.
+      </p>
+
+      <h3 style="margin:26px 0 12px">Material analysis: why nichrome?</h3>
+      <p>
+        The heating coils in standard household heating appliances are constructed from
+        <strong>Nichrome</strong>, an alloy composed of Nickel (Ni), Chromium (Cr) and Iron (Fe).
+        Nichrome possesses three physical properties that make it ideal for heating elements:
+      </p>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card">
+          <div class="badge accent" style="margin-bottom:12px">Property 01</div>
+          <h3 style="margin-bottom:8px">High oxidation resistance</h3>
+          <p class="small muted" style="margin:0">
+            It resists corrosion caused by contact with oxygen or other oxidisers at high
+            temperatures &mdash; even when operating in a red-hot state.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge accent" style="margin-bottom:12px">Property 02</div>
+          <h3 style="margin-bottom:8px">High thermal durability</h3>
+          <p class="small muted" style="margin:0">
+            It can continuously supply heat energy for extended periods while remaining red hot
+            without melting or degrading.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge accent" style="margin-bottom:12px">Property 03</div>
+          <h3 style="margin-bottom:8px">High resistivity</h3>
+          <p class="small muted" style="margin:0">
+            Its high inherent electrical resistivity allows even a short wire length to offer high
+            resistance to current flow, generating substantial thermal energy efficiently.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin:32px 0 10px">Resistivity of selected materials</h3>
+      <p class="small muted" style="margin-bottom:16px">
+        Standard conditions, &rho; in &Omega;m (&times;10<sup>&minus;8</sup> shown). Bars use a
+        logarithmic width scale so the whole range fits one chart.
+      </p>
+      <div class="res-chart" id="resChart"></div>
+
+      <hr>
+
+      <h3 style="margin-bottom:10px">Resistance, resistivity and conductivity</h3>
+      <p>
+        Different materials conduct electricity with varying degrees of resistance.
+        <strong>Resistivity</strong> (&rho;, expressed in ohm-metres or &Omega;m) is an intrinsic
+        physical property of a material that determines its electrical resistance.
+      </p>
+
+      <div class="card" style="margin:16px 0">
+        <p class="mono small" style="color:var(--muted);margin-bottom:6px">DEFINITION OF RESISTIVITY</p>
+        <p style="margin:0">
+          The resistivity (&rho;) of a material is defined as the electrical resistance of a conductor
+          made from that material having a cross-sectional area (A) of 1 m&sup2; and a length
+          (l) of 1 m.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h4 style="margin-bottom:10px">Resistance formula</h4>
+          <p class="small muted" style="margin-bottom:10px">
+            The total resistance (R, in &Omega;) of a conductor depends on its length
+            (l, in m), its cross-sectional area (A, in m&sup2;) and the material's resistivity
+            (&rho;, in &Omega;m):
+          </p>
+          <div class="mono" style="font-size:1.15rem;color:var(--teal)">R = &rho;l / A</div>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom:10px">Conductivity</h4>
+          <p class="small muted" style="margin-bottom:10px">
+            Conductivity represents the inherent capacity of a material to conduct electric current,
+            and is mathematically defined as the reciprocal of resistivity.
+          </p>
+          <div class="mono" style="font-size:1.15rem;color:var(--teal)">Conductivity = 1 / &rho;</div>
+        </div>
+      </div>
+
+      <!-- Resistance calculator -->
+      <div class="card" style="margin-top:16px">
+        <h4 style="margin-bottom:14px">Try it: compute a wire's resistance</h4>
+        <div class="grid-3" style="gap:12px">
+          <div>
+            <label class="mono small" style="display:block;color:var(--muted);margin-bottom:5px">MATERIAL</label>
+            <select id="resMaterial">
+              <option value="1.59">Silver (1.59)</option>
+              <option value="1.68">Copper (1.68)</option>
+              <option value="2.65">Aluminium (2.65)</option>
+              <option value="5.6">Tungsten (5.6)</option>
+              <option value="9.71">Iron (9.71)</option>
+              <option value="22">Lead (22)</option>
+              <option value="100" selected>Nichrome (100)</option>
+            </select>
+          </div>
+          <div>
+            <label class="mono small" style="display:block;color:var(--muted);margin-bottom:5px">LENGTH l (m)</label>
+            <input type="number" id="resLength" value="1" min="0.01" step="0.1">
+          </div>
+          <div>
+            <label class="mono small" style="display:block;color:var(--muted);margin-bottom:5px">AREA A (mm&sup2;)</label>
+            <input type="number" id="resArea" value="0.5" min="0.001" step="0.05">
+          </div>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+          <div class="heat-read" id="resOut" style="font-size:1.7rem">2.00 &Omega;</div>
+          <p class="mono small muted" id="resWork" style="margin:8px 0 0"></p>
+        </div>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Non-coil heating technologies</h3>
+      <p>Modern heating appliances do not all rely on traditional resistance heating coils. Two prominent examples:</p>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card">
+          <div class="badge" style="margin-bottom:12px">Electromagnetic</div>
+          <h4 style="margin-bottom:8px">Induction cooker</h4>
+          <p class="small muted" style="margin:0">
+            Operates on the electromagnetic principle, where a continuously varying magnetic field
+            induces electrical currents that directly generate heat inside a magnetic vessel or
+            substance.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge" style="margin-bottom:12px">Dielectric</div>
+          <h4 style="margin-bottom:8px">Microwave oven</h4>
+          <p class="small muted" style="margin:0">
+            Cooks food by emitting microwaves that interact with water molecules present in the food
+            item, converting microwave energy directly into thermal energy. Consequently, only foods
+            containing water can be cooked using a microwave oven.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 03
+         ============================================================ -->
+    <section id="s3">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Factors governing heat production &amp; Joule's law</h2>
+      </div>
+
+      <h3 style="margin-bottom:14px">Experimental evidence: the three variables</h3>
+      <p>
+        Experimental setups demonstrate how three fundamental variables govern the quantity of heat
+        generated in an electrical conductor. Step through each one.
+      </p>
+
+      <div class="tabs" role="tablist" style="margin-top:20px">
+        <button class="tab active" type="button" data-tab="cur">Current magnitude (I)</button>
+        <button class="tab" type="button" data-tab="time">Duration of flow (t)</button>
+        <button class="tab" type="button" data-tab="res">Conductor resistance (R)</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="cur">
+        <div class="card">
+          <h4 style="margin-bottom:10px">Apparatus</h4>
+          <p class="small">
+            20 mL of water in a boiling tube, into which a 5 cm nichrome wire heating element and a
+            thermometer are immersed, powered by a 6 V battery eliminator.
+          </p>
+          <h4 style="margin:16px 0 10px">Procedure &amp; observation</h4>
+          <p class="small" style="margin-bottom:0">
+            Adjusting the rheostat to vary the current (e.g. 0.5 A, 1.0 A, 1.5 A) and recording the
+            water temperature every 2 minutes shows that a higher current magnitude causes a faster,
+            larger temperature rise in the water.
+          </p>
+          <div class="pull" style="margin:16px 0 0">
+            <p style="margin:0"><strong>Conclusion:</strong> heat production increases as current increases.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="time">
+        <div class="card">
+          <h4 style="margin-bottom:10px">Apparatus</h4>
+          <p class="small">The same 20 mL boiling-tube setup, with the current held constant at 1 A.</p>
+          <h4 style="margin:16px 0 10px">Procedure &amp; observation</h4>
+          <p class="small" style="margin-bottom:0">
+            Recording the temperature at regular intervals &mdash; 0, 2, 4 and 6 minutes &mdash; reveals a
+            continuous rise in water temperature over time.
+          </p>
+          <div class="pull" style="margin:16px 0 0">
+            <p style="margin:0">
+              <strong>Conclusion:</strong> total heat accumulated is directly proportional to the
+              duration of current flow.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="res">
+        <div class="card">
+          <h4 style="margin-bottom:10px">Apparatus</h4>
+          <p class="small">
+            Two conductors of identical length (5 cm) and cross-sectional area &mdash; one nichrome, one
+            aluminium &mdash; connected in series with a 9 V, 50 W eliminator, so an identical current flows
+            through both wires simultaneously.
+          </p>
+          <h4 style="margin:16px 0 10px">Procedure &amp; observation</h4>
+          <p class="small">
+            Placing a thin strip of paper on each wire provides a clear visual demonstration: the paper
+            strip on the nichrome wire singes and burns first.
+          </p>
+        </div>
+
+        <div class="demo">
+          <div class="wires">
+            <div class="wire">
+              <span class="wire-label">Nichrome wire &middot; high R</span>
+              <div class="wire-bar ni"></div>
+              <div class="strip" id="stripNi">paper strip</div>
+            </div>
+            <div class="wire">
+              <span class="wire-label">Aluminium wire &middot; low R</span>
+              <div class="wire-bar"></div>
+              <div class="strip" id="stripAl">paper strip</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-accent" type="button" id="runDemo">Run the test</button>
+            <p class="demo-cap" id="demoCap"></p>
+          </div>
+        </div>
+
+        <div class="pull" style="margin-top:16px">
+          <p style="margin:0">
+            <strong>Conclusion:</strong> because nichrome has a significantly higher electrical
+            resistance than aluminium, it generates substantially more heat under identical current
+            and time conditions.
+          </p>
+        </div>
+      </div>
+
+      <!-- Joule's law -->
+      <div class="law">
+        <span class="kicker" style="font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:8px">
+          Formal statement &mdash; James Prescott Joule
+        </span>
+        <p style="margin:0 0 4px">
+          The quantity of heat (H) produced in a current-carrying conductor is directly proportional
+          to the square of the current (I&sup2;), the resistance of the conductor (R), and the time (t)
+          for which the current flows.
+        </p>
+        <span class="eq">H = <b>I&sup2;Rt</b></span>
+        <div class="table-scroll">
+          <table style="min-width:420px">
+            <thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">H</td><td>Heat energy generated</td><td class="mono">Joule (J)</td></tr>
+              <tr><td class="mono">I</td><td>Electric current</td><td class="mono">Ampere (A)</td></tr>
+              <tr><td class="mono">R</td><td>Electrical resistance</td><td class="mono">Ohm (&Omega;)</td></tr>
+              <tr><td class="mono">t</td><td>Time duration of current flow</td><td class="mono">Second (s)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Proportionality rules</h3>
+      <p>Because heat varies with the <em>square</em> of the current (I&sup2;), the response is not linear:</p>
+
+      <div class="card" style="margin-top:14px">
+        <div class="scale-wrap">
+          <div class="scale-out" id="scaleOut">1&times;<small>heat factor</small></div>
+          <div>
+            <div class="scale-bar-track"><div class="scale-bar-fill" id="scaleBar"></div></div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap" id="scaleBtns">
+              <button class="btn btn-sm" type="button" data-mult="0.5">&frac12; I</button>
+              <button class="btn btn-sm btn-accent" type="button" data-mult="1">I</button>
+              <button class="btn btn-sm" type="button" data-mult="2">2I</button>
+              <button class="btn btn-sm" type="button" data-mult="3">3I</button>
+            </div>
+          </div>
+        </div>
+        <ul class="small muted" style="margin:18px 0 0;padding-left:18px">
+          <li>Doubling the current (2I) increases heat generation by a factor of four (2&sup2; = 4).</li>
+          <li>Halving the current (I / 2) reduces heat generation to one-quarter (1/4) of its initial value.</li>
+        </ul>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Derivation of variant heat equations via Ohm's law</h3>
+      <p>
+        According to Ohm's law, potential difference (V, in volts), current (I, in amperes) and
+        resistance (R, in ohms) are related by <span class="mono">V = IR</span>. Substituting these
+        relationships into <span class="mono">H = I&sup2;Rt</span> yields two alternate equations.
+      </p>
+
+      <ol class="steps" style="margin-top:16px">
+        <li>
+          <strong>Substitution for current</strong> &mdash; set <span class="mono">I = V / R</span>
+          <span class="formula">H = (V/R)&sup2; &middot; R &middot; t = (V&sup2;/R&sup2;) &middot; R &middot; t &nbsp;&rArr;&nbsp; H = (V&sup2;/R) t</span>
+        </li>
+        <li>
+          <strong>Substitution for resistance</strong> &mdash; set <span class="mono">R = V / I</span>
+          <span class="formula">H = I&sup2; &middot; (V/I) &middot; t &nbsp;&rArr;&nbsp; H = VIt</span>
+        </li>
+        <li>
+          <strong>Unified heat equation</strong>
+          <span class="formula">H = I&sup2;Rt = (V&sup2;/R) t = VIt</span>
+        </li>
+      </ol>
+
+      <h3 style="margin:32px 0 10px">Heat behaviour under constant voltage</h3>
+      <p>
+        When operating household appliances connected to a constant-voltage supply (such as a 230 V
+        domestic mains line), the current drawn is governed by <span class="mono">I = V / R</span>.
+      </p>
+      <p>
+        Reducing the circuit resistance (R) <strong>increases</strong> the current (I) drawn from the
+        constant voltage supply. As demonstrated by <span class="mono">H = (V&sup2;/R) t</span>, under a
+        constant potential difference, decreasing resistance increases total current flow and
+        consequently increases the heat energy produced per unit time.
+      </p>
+    </section>
+
+    <!-- ============================================================
+         SECTION 04 — LAB
+         ============================================================ -->
+    <section id="s4">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>The Joule lab</h2>
+      </div>
+      <p class="lede" style="margin-bottom:22px">
+        Set the current, resistance and time. The three forms of Joule's law are evaluated side by
+        side &mdash; they will always agree, which is the point.
+      </p>
+
+      <div class="lab">
+        <div class="lab-head">
+          <h3>Heat produced in a conductor</h3>
+          <span class="badge">H = I&sup2;Rt</span>
+        </div>
+
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="ctrl">
+              <label for="jlI">Current I <b><span id="jlIout">2.0</span> A</b></label>
+              <input type="range" id="jlI" min="0.1" max="5" step="0.1" value="2">
+            </div>
+            <div class="ctrl">
+              <label for="jlR">Resistance R <b><span id="jlRout">100</span> &Omega;</b></label>
+              <input type="range" id="jlR" min="5" max="500" step="5" value="100">
+            </div>
+            <div class="ctrl">
+              <label for="jlT">Time t <b><span id="jlTout">300</span> s</b></label>
+              <input type="range" id="jlT" min="10" max="600" step="10" value="300">
+            </div>
+            <div style="border-top:1px solid var(--line);padding-top:14px">
+              <div class="mono small muted" style="margin-bottom:4px">DERIVED VOLTAGE</div>
+              <div class="mono" style="font-size:1.1rem;color:var(--teal)">V = IR = <span id="jlV">200</span> V</div>
+            </div>
+          </div>
+
+          <div class="lab-out">
+            <div>
+              <div class="heat-read"><span id="jlH">120,000</span> J<small>Heat generated</small></div>
+            </div>
+
+            <div class="eq-list">
+              <div class="eq-row"><span class="eq-k">H = I&sup2;Rt</span><span class="eq-v" id="jlEq1">&mdash;</span></div>
+              <div class="eq-row"><span class="eq-k">H = (V&sup2;/R) t</span><span class="eq-v" id="jlEq2">&mdash;</span></div>
+              <div class="eq-row"><span class="eq-k">H = VIt</span><span class="eq-v" id="jlEq3">&mdash;</span></div>
+            </div>
+
+            <div>
+              <div class="gauge"><div class="gauge-fill" id="jlGauge"></div></div>
+              <div class="gauge-cap">
+                <span>0</span>
+                <span id="jlKj">&mdash;</span>
+                <span>1 unit = 3.6 MJ</span>
+              </div>
+            </div>
+
+            <div>
+              <svg class="chart" id="jlCurve" viewBox="0 0 440 190" role="img"
+                   aria-label="Heat versus current curve at the selected resistance and time"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 05
+         ============================================================ -->
+    <section id="s5">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Electric power dynamics &amp; appliance ratings</h2>
+      </div>
+
+      <h3 style="margin-bottom:10px">Core definition</h3>
+      <p>
+        <strong>Electric power (P)</strong> is defined as the rate at which work is done by an
+        electrical appliance, or the rate at which electric energy is converted into another form of
+        energy per unit time. Power is measured in watts (W), where 1 watt equals 1 joule per second
+        (J/s).
+      </p>
+      <div class="card" style="margin:14px 0">
+        <div class="mono" style="font-size:1.05rem;color:var(--teal);margin-bottom:10px">
+          P = Work (W) / Time (t) = Heat produced (H) / t
+        </div>
+        <div class="mono small muted" style="margin-top:10px;padding-top:12px;border-top:1px solid var(--line)">
+          Connecting power to heat accumulation: <b style="color:var(--accent)">H = Pt</b>
+        </div>
+      </div>
+
+      <h3 style="margin:26px 0 12px">Mathematical formulations of power</h3>
+      <p>Dividing the heat energy expressions (H) by time (t) yields three functional power formulas:</p>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card" style="text-align:center">
+          <div class="mono small muted" style="margin-bottom:8px">P = (I&sup2;Rt) / t</div>
+          <div class="mono" style="font-size:1.15rem;color:var(--accent)">P = I&sup2;R</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div class="mono small muted" style="margin-bottom:8px">P = ((V&sup2;/R)t) / t</div>
+          <div class="mono" style="font-size:1.15rem;color:var(--accent)">P = V&sup2; / R</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div class="mono small muted" style="margin-bottom:8px">P = (VIt) / t</div>
+          <div class="mono" style="font-size:1.15rem;color:var(--accent)">P = VI</div>
+        </div>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Deciphering an appliance rating</h3>
+      <p>Electrical appliances carry technical specification labels. Tap a value to decode it.</p>
+
+      <div class="rating-label" style="margin-top:16px">
+        <button class="rating-part active" type="button" data-rating="w">750 W</button>
+        <button class="rating-part" type="button" data-rating="hz">50 Hz</button>
+        <button class="rating-part" type="button" data-rating="v">230 V</button>
+      </div>
+      <div class="rating-out" id="ratingOut"></div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card">
+          <h4 style="margin-bottom:8px">Standard voltages</h4>
+          <p class="small muted" style="margin:0">
+            The standard domestic supply voltage in India is <strong>230 V</strong>, operating at
+            <strong>50 Hz</strong> frequency. In certain foreign countries the standard domestic supply
+            voltage is <strong>110 V</strong>. Heavy-duty industrial appliances are designed to operate
+            at higher voltages, such as <strong>400 V</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom:8px">Resistance at constant voltage</h4>
+          <p class="small muted" style="margin:0">
+            Rearranging <span class="mono">P = V&sup2;/R</span> shows that at constant voltage, power is
+            <em>inversely</em> proportional to resistance. Appliances with higher internal resistance
+            draw less power; appliances with lower internal resistance draw higher power. On a
+            constant 230 V line, <span class="mono">P = V&sup2;/R</span> is the most direct relation.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin:30px 0 12px">Voltage compliance and power variation</h3>
+      <p>
+        An appliance's internal resistance (R) is fixed by its physical heating element. According to
+        <span class="mono">P = V&sup2;/R</span>, the actual power output depends on the applied voltage (V):
+      </p>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card" style="border-left:3px solid var(--accent)">
+          <h4 style="margin-bottom:8px">Above rated voltage</h4>
+          <p class="small muted" style="margin:0">
+            Increases power output beyond design limits, causing excessive thermal load that can burn
+            out heating elements or permanently damage the device.
+          </p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--teal)">
+          <h4 style="margin-bottom:8px">Below rated voltage</h4>
+          <p class="small muted" style="margin:0">
+            Decreases power output proportionately, preventing the device from achieving its intended
+            heating efficiency.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Watt (W) vs volt-ampere (VA)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Unit</th><th>What it measures</th><th>Typical equipment</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>W / kW</strong></td>
+              <td>Actual active electrical power <em>consumed</em> by end-use appliances</td>
+              <td>Electric irons, light bulbs, heaters</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>VA / kVA</strong></td>
+              <td>Total electrical capacity <em>delivered or supplied</em> by generating and power-backup equipment</td>
+              <td>UPS systems, generators, solar panels, transformers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mono small muted" style="margin-top:14px">
+        Unit conversions: 1 kW = 1000 W &nbsp;&middot;&nbsp; 1 kVA = 1000 VA
+      </p>
+
+      <h3 style="margin:30px 0 12px">Energy consumption rate of devices in 1 second</h3>
+      <p class="small muted" style="margin-bottom:14px">
+        E = P &times; 1 s. A 9 W bulb converts 9 joules every second it is on.
+      </p>
+      <div class="watt-list" id="wattList"></div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 06
+         ============================================================ -->
+    <section id="s6">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2>Commercial measurement of electric energy: the kilowatt-hour</h2>
+      </div>
+
+      <h3 style="margin-bottom:10px">Why the joule is impractical for billing</h3>
+      <p>
+        The standard SI unit for energy is the joule (J). Expressing commercial domestic energy
+        consumption in joules produces impractically large numbers.
+      </p>
+      <div class="pull">
+        <span class="kicker">A single small bulb</span>
+        <p style="margin-bottom:0">
+          A low-power 9 W LED bulb operated for 1 hour daily over 30 days consumes
+          <span class="mono">E = Pt = 9 W &times; (30 &times; 3600 s) = 972,000 J</span>.
+        </p>
+      </div>
+      <p>
+        When aggregating monthly energy consumption across high-wattage household appliances (such as
+        1000 W heaters and 1500 W irons), total household consumption reaches hundreds of millions of
+        joules. Tracking numbers of that magnitude on consumer utility bills is unwieldy.
+      </p>
+
+      <h3 style="margin:26px 0 10px">Definition of the kilowatt-hour</h3>
+      <p>
+        To simplify commercial billing, electricity providers measure electrical energy in
+        <strong>kilowatt-hours (kWh)</strong>, commonly called commercial &ldquo;units&rdquo;.
+      </p>
+      <div class="law">
+        <p style="margin:0">
+          One kilowatt-hour (1 kWh or 1 unit) is defined as the total electric energy consumed by an
+          electrical appliance with a power rating of 1000 W (1 kW) operating continuously for 1 hour.
+        </p>
+      </div>
+
+      <h3 style="margin:26px 0 10px">Mathematical equivalency derivation</h3>
+      <ol class="steps">
+        <li>Start with the definition
+          <span class="formula">1 kWh = 1 kW &times; 1 h</span>
+        </li>
+        <li>Convert both factors to SI base units
+          <span class="formula">= 1000 W &times; 3600 s</span>
+        </li>
+        <li>Since 1 W = 1 J/s
+          <span class="formula">= 1000 J/s &times; 3600 s</span>
+        </li>
+        <li>Evaluate
+          <span class="formula">= 3,600,000 J = 3.6 &times; 10&#8310; J</span>
+        </li>
+      </ol>
+
+      <!-- converter -->
+      <div class="card" style="margin-top:22px">
+        <h4 style="margin-bottom:14px">Convert between joules and units</h4>
+        <div class="grid-2" style="gap:14px">
+          <div>
+            <label class="mono small" style="display:block;color:var(--muted);margin-bottom:5px">JOULES (J)</label>
+            <input type="number" id="jouleIn" value="3600000" step="1000">
+          </div>
+          <div>
+            <label class="mono small" style="display:block;color:var(--muted);margin-bottom:5px">KILOWATT-HOURS (units)</label>
+            <input type="number" id="kwhIn" value="1" step="0.1">
+          </div>
+        </div>
+        <p class="mono small muted" style="margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px">
+          1 kWh = 3.6 &times; 10<sup>6</sup> J &nbsp;&middot;&nbsp; J &rarr; kWh: divide by 3,600,000 &nbsp;&middot;&nbsp; kWh &rarr; J: multiply by 3,600,000
+        </p>
+      </div>
+
+      <h3 style="margin:32px 0 10px">Domestic metering &amp; the household formula</h3>
+      <p>
+        Domestic electrical energy consumption is recorded by a utility meter called a
+        <strong>watt-hour meter</strong>, installed at the home's electrical entry point.
+      </p>
+      <div class="card" style="margin:14px 0">
+        <p class="mono small muted" style="margin-bottom:8px">COMMERCIAL CALCULATION FORMULA</p>
+        <div class="mono" style="font-size:1.05rem;color:var(--teal)">
+          Energy (kWh or units) = (Power in W &times; Time in hours) / 1000
+        </div>
+      </div>
+      <div class="pull">
+        <span class="kicker">Practical billing example</span>
+        <p style="margin-bottom:0">
+          An 1100 W appliance operating for 2 hours consumes
+          <span class="mono">(1100 &times; 2) / 1000 = 2.2 kWh = 2.2 units</span>.
+        </p>
+      </div>
+      <p>
+        <strong>Practical comparison:</strong> operating an 1100 W kettle for 2 hours consumes
+        7,920,000 joules of energy. Expressing this on a utility bill as 2.2 units (kWh) provides a
+        clear, concise figure for utility billing and consumer tracking.
+      </p>
+
+      <h3 style="margin:32px 0 12px">Household energy audit calculator</h3>
+      <p class="small muted" style="margin-bottom:4px">
+        The kind of survey a School Energy Club would run: list each appliance, record its power
+        rating (P) and daily operating duration (t), and compute monthly consumption in units. Edit
+        any field.
+      </p>
+
+      <div class="audit">
+        <div class="audit-head">
+          <h3>Monthly consumption worksheet</h3>
+          <button class="btn btn-sm" type="button" id="addRowBtn">+ Add appliance</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Appliance</th>
+                <th style="width:92px">Power (W)</th>
+                <th style="width:86px">Hours/day</th>
+                <th style="width:66px">Qty</th>
+                <th style="text-align:right">kWh / month</th>
+                <th style="width:40px"></th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+            <tfoot>
+              <tr>
+                <td>Monthly total</td>
+                <td colspan="3" style="text-align:left;color:var(--muted);font-size:.72rem" id="auditDay">—</td>
+                <td class="total" id="auditMonth">0.0</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>Estimated cost</td>
+                <td colspan="4" style="text-align:left;color:var(--muted);font-size:.72rem" id="auditJoules">—</td>
+                <td class="total" id="auditCost">₹0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="rate-row">
+          <label for="auditRate">Tariff per unit</label>
+          <input type="range" id="auditRate" min="2" max="15" step="0.25" value="6.5">
+          <span class="rate-val" id="auditRateOut">₹6.50</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 07 — PROBLEMS
+         ============================================================ -->
+    <section id="s7">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <h2>Master worked numerical solutions</h2>
+      </div>
+      <p class="lede" style="margin-bottom:16px">
+        Ten fully worked problems. Attempt each one before revealing the solution.
+      </p>
+      <div style="margin-bottom:18px">
+        <button class="btn btn-sm" type="button" id="revealAll">Reveal all</button>
+      </div>
+
+      <div id="problems">
+
+        <!-- P1 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">01</span>
+            <span class="p-title">Joule's law direct calculation &amp; current scaling</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Part A &mdash; statement</span>
+              <div class="v">A current of 0.5 A flows through a conductor with 100 &Omega; resistance for 5 minutes. Calculate the heat produced.</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Given</span>
+              <div class="v">I = 0.5 A, R = 100 &Omega;, t = 5 &times; 60 = 300 s</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Solution</span>
+              <div class="v">H = I&sup2;Rt = (0.5)&sup2; &times; 100 &times; 300 = 0.25 &times; 100 &times; 300 = <b>7,500 J</b></div>
+            </div>
+            <div class="sol-sub">
+              <div class="sol-block">
+                <span class="k">Part B &mdash; current doubled</span>
+                <div class="v">Given: I = 1 A, R = 100 &Omega;, t = 300 s<br>
+                H = I&sup2;Rt = (1)&sup2; &times; 100 &times; 300 = <b>30,000 J</b></div>
+              </div>
+              <div class="sol-block">
+                <span class="k">Verification</span>
+                <div class="v">Doubling the current increases heat output by a factor of 4 (30,000 / 7,500 = 4).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P2 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">02</span>
+            <span class="p-title">Voltage-based heat calculation</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Statement</span>
+              <div class="v">A heating appliance operating at 230 V has a resistance of 920 &Omega;. Calculate the heat produced in 10 minutes.</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Given</span>
+              <div class="v">V = 230 V, R = 920 &Omega;, t = 10 &times; 60 = 600 s</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Solution</span>
+              <div class="v">H = (V&sup2;/R) t = (230&sup2; &times; 600) / 920 = (52,900 &times; 600) / 920 = <b>34,500 J</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P3 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">03</span>
+            <span class="p-title">Current determination from heat output</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Statement</span>
+              <div class="v">If 7,500 J of heat is generated in 30 s across a 250 &Omega; resistor, determine the electric current.</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Given</span>
+              <div class="v">H = 7,500 J, t = 30 s, R = 250 &Omega;</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Solution</span>
+              <div class="v">
+                H = I&sup2;Rt &nbsp;&rArr;&nbsp; I&sup2; = H / (Rt) = 7,500 / (250 &times; 30) = 7,500 / 7,500 = 1 A&sup2;<br>
+                &rArr; I = <b>1 A</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P4 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">04</span>
+            <span class="p-title">Electric kettle heat output</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Statement</span>
+              <div class="v">Calculate the heat produced when a current of 2 A flows for 10 minutes through a kettle heating element of 100 &Omega; resistance.</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Given</span>
+              <div class="v">I = 2 A, t = 10 &times; 60 = 600 s, R = 100 &Omega;</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Solution</span>
+              <div class="v">H = I&sup2;Rt = (2)&sup2; &times; 100 &times; 600 = 4 &times; 100 &times; 600 = <b>240,000 J</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P5 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">05</span>
+            <span class="p-title">Circuit comparisons at constant voltage</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Scenario A &mdash; 230 V mains supply for 5 minutes (300 s)</span>
+              <div class="v">
+                <b>Case (a) R = 115 &Omega;</b><br>
+                I = V / R = 230 / 115 = 2 A<br>
+                H = (V&sup2;/R) t = (230&sup2; &times; 300) / 115 = <b>138,000 J</b>
+              </div>
+            </div>
+            <div class="sol-block">
+              <div class="v">
+                <b>Case (b) R = 230 &Omega;</b><br>
+                I = V / R = 230 / 230 = 1 A<br>
+                H = (V&sup2;/R) t = (230&sup2; &times; 300) / 230 = <b>69,000 J</b>
+              </div>
+            </div>
+            <div class="sol-sub">
+              <div class="sol-block">
+                <span class="k">Scenario B &mdash; low voltage (12 V) circuit, t = 5 min = 300 s</span>
+                <div class="v">
+                  <b>Circuit 5.6(a):</b> V = 12 V, R = 48 &Omega;, I = 0.25 A<br>
+                  H = (0.25)&sup2; &times; 48 &times; 300 = 0.0625 &times; 48 &times; 300 = <b>900 J</b>
+                </div>
+              </div>
+              <div class="sol-block">
+                <div class="v">
+                  <b>Circuit 5.6(b):</b> V = 12 V, R = 24 &Omega;, I = 0.5 A<br>
+                  H = (0.5)&sup2; &times; 24 &times; 300 = 0.25 &times; 24 &times; 300 = <b>1,800 J</b>
+                </div>
+              </div>
+              <div class="sol-block">
+                <div class="v">
+                  <b>Circuit 5.6(c):</b> V = 12 V, R = 12 &Omega;, I = 1.0 A<br>
+                  H = (1.0)&sup2; &times; 12 &times; 300 = 1 &times; 12 &times; 300 = <b>3,600 J</b>
+                </div>
+              </div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Analytical conclusion</span>
+              <div class="v">
+                Under a constant supply voltage, lower circuit resistance permits higher current flow,
+                resulting in maximum total heat production (Circuit 5.6c).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P6 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">06</span>
+            <span class="p-title">Heater operating parameter analysis</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Statement</span>
+              <div class="v">An electric heater operates at 230 V, drawing 2 A for 15 minutes. Calculate the heat produced and the element resistance.</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Given</span>
+              <div class="v">V = 230 V, I = 2 A, t = 15 &times; 60 = 900 s</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Heat generated</span>
+              <div class="v">H = VIt = 230 &times; 2 &times; 900 = <b>414,000 J</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Element resistance</span>
+              <div class="v">R = V / I = 230 / 2 = <b>115 &Omega;</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P7 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">07</span>
+            <span class="p-title">Electric iron energy conversion</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Statement</span>
+              <div class="v">An electric iron operating at 230 V has a coil resistance of 100 &Omega;. Calculate the current and heat generated in half an hour.</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Given</span>
+              <div class="v">V = 230 V, R = 100 &Omega;, t = 0.5 &times; 3600 = 1800 s</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Current</span>
+              <div class="v">I = V / R = 230 / 100 = <b>2.3 A</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Heat converted</span>
+              <div class="v">H = (V&sup2;/R) t = (230&sup2; &times; 1800) / 100 = (52,900 &times; 1800) / 100 = <b>952,200 J</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P8 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">08</span>
+            <span class="p-title">Multi-formula verification of a 92 &Omega; appliance</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Statement</span>
+              <div class="v">An appliance with resistance 92 &Omega; operates at 230 V for 14 minutes (840 s).</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Pre-requisite current</span>
+              <div class="v">I = V / R = 230 / 92 = 2.5 A</div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Method 1 &mdash; H = I&sup2;Rt</span>
+              <div class="v">H = (2.5)&sup2; &times; 92 &times; 840 = 6.25 &times; 92 &times; 840 = <b>483,000 J</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Method 2 &mdash; H = (V&sup2;/R) t</span>
+              <div class="v">H = (230&sup2; &times; 840) / 92 = (52,900 &times; 840) / 92 = <b>483,000 J</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Method 3 &mdash; H = VIt</span>
+              <div class="v">H = 230 &times; 2.5 &times; 840 = <b>483,000 J</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Modification for double heat output</span>
+              <div class="v">
+                To double the heat output (H<sub>new</sub> = 2H) under a constant potential difference
+                (230 V), resistance must be halved:<br>
+                R<sub>new</sub> = 92 / 2 = <b>46 &Omega;</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P9 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">09</span>
+            <span class="p-title">Power-to-heat computations</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">500 W appliance for 5 minutes</span>
+              <div class="v">H = Pt = 500 &times; (5 &times; 60) = 500 &times; 300 = <b>150,000 J</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">600 W heater for 20 minutes</span>
+              <div class="v">H = Pt = 600 &times; (20 &times; 60) = 600 &times; 1200 = <b>720,000 J</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">250 W appliance for 10 minutes</span>
+              <div class="v">H = Pt = 250 &times; (10 &times; 60) = 250 &times; 600 = <b>150,000 J</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Power evaluation from heat output</span>
+              <div class="v">H = 450,000 J, t = 5 min = 300 s &rArr; P = H / t = 450,000 / 300 = <b>1,500 W</b></div>
+            </div>
+            <div class="sol-block">
+              <span class="k">60 W heating appliance for 1 hour</span>
+              <div class="v">H = Pt = 60 &times; 3600 = <b>216,000 J</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P10 -->
+        <div class="problem">
+          <button class="problem-btn" type="button">
+            <span class="p-num">10</span>
+            <span class="p-title">Power rating shift calculations</span>
+            <span class="p-chev">&rsaquo;</span>
+          </button>
+          <div class="solution">
+            <div class="sol-block">
+              <span class="k">Scenario A &mdash; appliance marked 800 W, 240 V</span>
+              <div class="v">
+                Internal resistance:<br>
+                P = V&sup2;/R &nbsp;&rArr;&nbsp; R = V&sup2;/P = 240&sup2; / 800 = 57,600 / 800 = <b>72 &Omega;</b>
+              </div>
+            </div>
+            <div class="sol-block">
+              <span class="k">Required voltage for 200 W output</span>
+              <div class="v">
+                P<sub>new</sub> = V<sub>new</sub>&sup2; / R &nbsp;&rArr;&nbsp; V<sub>new</sub>&sup2; = P<sub>new</sub> &times; R = 200 &times; 72 = 14,400<br>
+                V<sub>new</sub> = &radic;14,400 = <b>120 V</b>
+              </div>
+            </div>
+            <div class="sol-sub">
+              <div class="sol-block">
+                <span class="k">Scenario B &mdash; appliance marked 529 W, 230 V</span>
+                <div class="v">
+                  <b>1. Meaning of the marking:</b> when connected to a 230 V potential difference,
+                  the appliance converts 529 joules of electric energy into heat energy per second.
+                </div>
+              </div>
+              <div class="sol-block">
+                <div class="v">
+                  <b>2. Internal resistance:</b><br>
+                  R = V&sup2;/P = 230&sup2; / 529 = 52,900 / 529 = <b>100 &Omega;</b>
+                </div>
+              </div>
+              <div class="sol-block">
+                <div class="v">
+                  <b>3. Power output at reduced voltage (100 V supply):</b><br>
+                  P<sub>new</sub> = V<sub>new</sub>&sup2; / R = 100&sup2; / 100 = 10,000 / 100 = <b>100 W</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 08
+         ============================================================ -->
+    <section id="s8">
+      <div class="sec-head">
+        <span class="sec-num">08</span>
+        <h2>Energy crisis, renewable solutions &amp; conservation</h2>
+      </div>
+
+      <h3 style="margin-bottom:10px">Defining the energy crisis</h3>
+      <p>
+        An energy crisis occurs when total electrical energy demand expands rapidly due to industrial
+        growth and population needs, while power generation capacity fails to increase at a matching
+        rate. This structural deficit forces utility suppliers to implement grid management measures
+        such as periodic power cuts and scheduled load shedding to prevent total grid collapse.
+      </p>
+
+      <h3 style="margin:28px 0 10px">Technological solutions: solar energy integration</h3>
+      <p>
+        To bridge the supply deficit without increasing fossil-fuel reliance, decentralised renewable
+        energy infrastructure is required. Rooftop solar photovoltaic systems convert sunlight
+        directly into electricity at consumer nodes.
+      </p>
+
+      <div class="law" style="border-left-color:var(--gold)">
+        <span style="font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px">
+          Case study
+        </span>
+        <h3 style="margin-bottom:8px">Cochin International Airport Limited (CIAL)</h3>
+        <p style="margin:0">
+          Located in Nedumbassery, Kerala, CIAL operates a large-scale solar power plant that generates
+          sufficient electricity to meet its operational requirements. CIAL holds the distinction of
+          being the <strong>world's first airport to operate entirely on solar power</strong>.
+        </p>
+      </div>
+
+      <h3 style="margin:28px 0 12px">Institutional conservation initiatives</h3>
+
+      <div class="card" style="margin-bottom:12px">
+        <h4 style="margin-bottom:8px">Rooftop power project</h4>
+        <p class="small muted" style="margin:0">
+          A joint renewable initiative launched by the Central Government and the Kerala State
+          Electricity Board (KSEB) to incentivise and install solar panels on household rooftops and
+          public buildings.
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <h4 style="margin-bottom:8px">Electricity tariff structures</h4>
+        <p class="small muted" style="margin:0">
+          Electrical utilities categorise consumption into tariff slabs, where unit rates vary based
+          on usage tier and consumer category (domestic versus commercial). Understanding tariff
+          structures enables consumers to manage energy costs through targeted reduction during peak
+          demand periods.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4 style="margin-bottom:8px">School energy clubs &amp; EMC audits</h4>
+        <p class="small muted" style="margin:0">
+          Educational awareness programmes are driven by School Energy Clubs working in collaboration
+          with the Energy Management Centre (EMC). Students undertake domestic energy audit projects by
+          surveying household appliances, recording power ratings (P), evaluating daily operating
+          duration (t), calculating monthly consumption in kilowatt-hours (kWh or units), and presenting
+          reports that detail actionable measures to reduce overall energy waste in their communities.
+        </p>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Commit to a household audit</h3>
+      <p class="small muted" style="margin-bottom:14px">
+        Tick the actions you can carry out this week. The counter below is the only reward &mdash; which is
+        rather the point of conservation.
+      </p>
+      <div class="checklist" id="checklist">
+        <label><input type="checkbox"><span>Switch off fans and lights in unoccupied rooms</span></label>
+        <label><input type="checkbox"><span>Replace remaining filament bulbs with LED bulbs</span></label>
+        <label><input type="checkbox"><span>Use the iron in one batch with the thermostat set correctly</span></label>
+        <label><input type="checkbox"><span>Run the mixie or grinder in a single batch instead of several short bursts</span></label>
+        <label><input type="checkbox"><span>Read the power rating label before buying any new appliance</span></label>
+        <label><input type="checkbox"><span>Record the watt-hour meter reading and compute the monthly units</span></label>
+        <label><input type="checkbox"><span>Check whether the rooftop qualifies for the KSEB solar scheme</span></label>
+        <label><input type="checkbox"><span>Join or form a School Energy Club and complete one domestic audit</span></label>
+      </div>
+      <p class="check-count"><b id="checkCount">0</b> of 8 actions committed</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION 09
+         ============================================================ -->
+    <section id="s9">
+      <div class="sec-head">
+        <span class="sec-num">09</span>
+        <h2>Self-check</h2>
+      </div>
+      <p class="lede" style="margin-bottom:20px">Eight questions drawn from the sections above.</p>
+
+      <div class="quiz">
+        <div id="quizWrap"></div>
+        <div class="quiz-foot">
+          <span class="quiz-score">Score <b id="quizScore">0</b> / 8</span>
+          <button class="btn btn-sm" type="button" id="quizReset">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span>Study guide &middot; Electric energy, Joule heating &amp; conservation</span>
+      <span>H = I&sup2;Rt &nbsp;|&nbsp; 1 unit = 3.6 &times; 10<sup>6</sup> J</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* ----------------------------------------------------------
+     Number helpers
+     ---------------------------------------------------------- */
+  function fmt(n) {
+    if (!isFinite(n)) return '0';
+    return Math.round(n).toLocaleString('en-US');
+  }
+  function n2(x) {
+    var v = Math.round(x * 100) / 100;
+    return String(v);
+  }
+  function shortNum(n) {
+    if (!isFinite(n) || n === 0) return '0';
+    if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (Math.abs(n) >= 1e3) return (n / 1e3).toFixed(0) + 'k';
+    return Math.round(n).toString();
+  }
+
+  /* ----------------------------------------------------------
+     Theme
+     ---------------------------------------------------------- */
+  var rootEl = document.documentElement;
+  var themeBtn = $('#themeBtn');
+
+  function applyTheme(t) {
+    rootEl.setAttribute('data-theme', t);
+    if (themeBtn) themeBtn.textContent = (t === 'dark' ? 'Light mode' : 'Dark mode');
+  }
+
+  var stored = null;
+  try { stored = window.localStorage.getItem('ee-theme'); } catch (e) { stored = null; }
+  if (stored === 'dark' || stored === 'light') applyTheme(stored);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { window.localStorage.setItem('ee-theme', next); } catch (e) {}
+      drawCurve();
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Progress bar + scroll spy
+     ---------------------------------------------------------- */
+  var progressBar = $('#progressBar');
+  var tocLinks = $$('.toc a');
+  var sectionEls = $$('main section[id]');
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (progressBar) progressBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+
+    var probe = window.scrollY + 160;
+    var current = sectionEls.length ? sectionEls[0].id : null;
+    for (var i = 0; i < sectionEls.length; i++) {
+      var top = sectionEls[i].getBoundingClientRect().top + window.scrollY;
+      if (top <= probe) current = sectionEls[i].id;
+    }
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ----------------------------------------------------------
+     01 — Appliance table
+     ---------------------------------------------------------- */
+  var APPLIANCES = {
+    tube: {
+      name: 'Tube light', fn: 'Illuminating spaces',
+      chain: ['Electric energy', 'Light energy', 'Heat energy'],
+      effect: 'Lighting effect',
+      note: 'The faint warm-up glow of a fluorescent tube also releases heat, but that heat is a by-product of the discharge — not the reason the tube exists.'
+    },
+    kettle: {
+      name: 'Electric kettle', fn: 'Heating water',
+      chain: ['Electric energy', 'Heat energy'],
+      effect: 'Heating effect',
+      note: 'The element sits fully immersed, so almost all of the Joule heat it produces passes straight into the water. This is why a kettle is one of the most efficient heating appliances in a home.'
+    },
+    mixie: {
+      name: 'Mixie', fn: 'Grinding and mixing food',
+      chain: ['Electric energy', 'Mechanical energy', 'Sound energy'],
+      effect: 'Mechanical effect',
+      note: 'The motor and blades exist to rotate. The whine of the motor and the warmth of the housing are incidental conversions, not the intended output.'
+    },
+    iron: {
+      name: 'Electric iron', fn: 'Pressing clothes / heating',
+      chain: ['Electric energy', 'Heat energy'],
+      effect: 'Heating effect',
+      note: 'A thermostat switches the nichrome element on and off so the soleplate holds a chosen temperature rather than climbing until something fails.'
+    },
+    fan: {
+      name: 'Fan', fn: 'Circulating air',
+      chain: ['Electric energy', 'Mechanical energy', 'Sound energy'],
+      effect: 'Mechanical effect',
+      note: 'Rotation of the blades moves air. Motor heating and the hum of the bearings are losses, and they are the reason a fan slowly warms the room it sits in.'
+    },
+    led: {
+      name: 'LED bulb', fn: 'Illuminating spaces',
+      chain: ['Electric energy', 'Light energy'],
+      effect: 'Lighting effect',
+      note: 'An LED converts a far larger share of its input into visible light than a filament bulb does. For the same brightness, the waste heat — and the bill — is much smaller.'
+    }
+  };
+
+  var applianceDetail = $('#applianceDetail');
+  var applianceRows = $$('#applianceTable tr.appliance');
+
+  function renderAppliance(key) {
+    if (!applianceDetail) return;
+    if (!key || !APPLIANCES[key]) {
+      applianceDetail.innerHTML = '<p class="muted" style="margin:0">Select any appliance above to see how it converts energy.</p>';
+      return;
+    }
+    var d = APPLIANCES[key];
+    var chainHTML = d.chain.map(function (c, i) {
+      return '<span class="chain-node' + (i === 1 ? ' is-key' : '') + '">' + c + '</span>';
+    }).join('<span class="chain-arrow">&rarr;</span>');
+
+    applianceDetail.innerHTML =
+      '<div class="dp-head"><h4 style="margin:0">' + d.name + '</h4>' +
+      '<span class="badge">' + d.effect + '</span></div>' +
+      '<div class="chain">' + chainHTML + '</div>' +
+      '<p style="margin:0 0 10px">' + d.note + '</p>' +
+      '<p class="mono small muted" style="margin:0">Primary function: ' + d.fn + '</p>';
+  }
+
+  applianceRows.forEach(function (tr) {
+    function activate() {
+      var wasActive = tr.classList.contains('active');
+      applianceRows.forEach(function (r) { r.classList.remove('active'); });
+      if (wasActive) {
+        renderAppliance(null);
+      } else {
+        tr.classList.add('active');
+        renderAppliance(tr.getAttribute('data-key'));
+      }
+    }
+    tr.addEventListener('click', activate);
+    tr.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  /* ----------------------------------------------------------
+     02 — Resistivity chart
+     ---------------------------------------------------------- */
+  var MATERIALS = [
+    { name: 'Silver', v: 1.59, nichrome: false },
+    { name: 'Copper', v: 1.68, nichrome: false },
+    { name: 'Aluminium', v: 2.65, nichrome: false },
+    { name: 'Tungsten', v: 5.6, nichrome: false },
+    { name: 'Iron', v: 9.71, nichrome: false },
+    { name: 'Lead', v: 22, nichrome: false },
+    { name: 'Nichrome', v: 100, nichrome: true }
+  ];
+
+  var resChart = $('#resChart');
+  if (resChart) {
+    var html = '';
+    MATERIALS.forEach(function (m) {
+      var pct = Math.max(6, (Math.log10(m.v) / Math.log10(100)) * 100);
+      html +=
+        '<div class="res-row' + (m.nichrome ? ' is-nichrome' : '') + '">' +
+          '<div class="res-name">' + m.name + '</div>' +
+          '<div class="res-track"><div class="res-fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+          '<div class="res-val">&times;10<sup>&minus;8</sup> &middot; ' + m.v + '</div>' +
+        '</div>';
+    });
+    resChart.innerHTML = html;
+  }
+
+  /* ----------------------------------------------------------
+     02 — Resistance calculator
+     ---------------------------------------------------------- */
+  var resMaterial = $('#resMaterial');
+  var resLength = $('#resLength');
+  var resArea = $('#resArea');
+  var resOut = $('#resOut');
+  var resWork = $('#resWork');
+
+  function calcResistance() {
+    if (!resMaterial || !resLength || !resArea || !resOut) return;
+    var rho = parseFloat(resMaterial.value) * 1e-8;
+    var l = parseFloat(resLength.value);
+    var aMM = parseFloat(resArea.value);
+
+    if (!isFinite(l) || l <= 0) { resOut.textContent = '—'; resWork.textContent = 'Length must be greater than zero.'; return; }
+    if (!isFinite(aMM) || aMM <= 0) { resOut.textContent = '—'; resWork.textContent = 'Area must be greater than zero.'; return; }
+
+    var a = aMM * 1e-6; /* mm² -> m² */
+    var R = (rho * l) / a;
+
+    resOut.textContent = (R >= 1000 ? R.toFixed(0) : R.toFixed(2)) + ' \u03A9';
+    resWork.innerHTML =
+      'R = \u03C1l / A = (' + (parseFloat(resMaterial.value) * 1e-8).toExponential(2) +
+      ' \u00D7 ' + n2(l) + ') / (' + n2(aMM) + ' \u00D7 10\u207B\u2076) = ' +
+      (R >= 1000 ? R.toFixed(0) : R.toFixed(2)) + ' \u03A9';
+  }
+
+  if (resMaterial) {
+    [resMaterial, resLength, resArea].forEach(function (el) {
+      el.addEventListener('input', calcResistance);
+      el.addEventListener('change', calcResistance);
+    });
+    calcResistance();
+  }
+
+  /* ----------------------------------------------------------
+     03 — Experiment tabs
+     ---------------------------------------------------------- */
+  var tabs = $$('.tab');
+  var panels = $$('.tab-panel');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var key = t.getAttribute('data-tab');
+      tabs.forEach(function (x) { x.classList.toggle('active', x === t); });
+      panels.forEach(function (p) {
+        p.classList.toggle('active', p.getAttribute('data-panel') === key);
+      });
+    });
+  });
+
+  /* ----------------------------------------------------------
+     03 — Paper singe demo
+     ---------------------------------------------------------- */
+  var runDemo = $('#runDemo');
+  var stripNi = $('#stripNi');
+  var stripAl = $('#stripAl');
+  var demoCap = $('#demoCap');
+  var demoTimers = [];
+
+  if (runDemo) {
+    runDemo.addEventListener('click', function () {
+      demoTimers.forEach(clearTimeout);
+      demoTimers = [];
+      stripNi.classList.remove('burnt');
+      stripAl.classList.remove('burnt');
+      demoCap.textContent = 'Current flowing through both wires…';
+      runDemo.disabled = true;
+
+      demoTimers.push(setTimeout(function () {
+        stripNi.classList.add('burnt');
+        demoCap.textContent = 'The nichrome strip is charring.';
+      }, 800));
+
+      demoTimers.push(setTimeout(function () {
+        demoCap.textContent =
+          'Nichrome has far higher resistance than aluminium, so under identical I and t it produces far more heat.';
+        runDemo.disabled = false;
+      }, 1900));
+    });
+  }
+
+  /* ----------------------------------------------------------
+     03 — I² scaling visualiser
+     ---------------------------------------------------------- */
+  var scaleBtns = $$('#scaleBtns button');
+  var scaleOut = $('#scaleOut');
+  var scaleBar = $('#scaleBar');
+
+  function setScale(mult) {
+    var factor = mult * mult;
+    if (scaleOut) {
+      scaleOut.innerHTML = (factor === 0.25 ? '0.25' : n2(factor)) + '&times;<small>heat factor</small>';
+    }
+    if (scaleBar) scaleBar.style.width = ((factor / 9) * 100).toFixed(1) + '%';
+    scaleBtns.forEach(function (b) {
+      b.classList.toggle('btn-accent', parseFloat(b.getAttribute('data-mult')) === mult);
+    });
+  }
+
+  scaleBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setScale(parseFloat(b.getAttribute('data-mult'))); });
+  });
+  setScale(1);
+
+  /* ----------------------------------------------------------
+     04 — Joule lab
+     ---------------------------------------------------------- */
+  var jlI = $('#jlI');
+  var jlR = $('#jlR');
+  var jlT = $('#jlT');
+  var jlIout = $('#jlIout');
+  var jlRout = $('#jlRout');
+  var jlTout = $('#jlTout');
+  var jlV = $('#jlV');
+  var jlH = $('#jlH');
+  var jlEq1 = $('#jlEq1');
+  var jlEq2 = $('#jlEq2');
+  var jlEq3 = $('#jlEq3');
+  var jlGauge = $('#jlGauge');
+  var jlKj = $('#jlKj');
+
+  var LAB = { I: 2, R: 100, t: 300 };
+
+  function labUpdate() {
+    if (!jlI) return;
+    LAB.I = parseFloat(jlI.value);
+    LAB.R = parseFloat(jlR.value);
+    LAB.t = parseFloat(jlT.value);
+
+    var I = LAB.I, R = LAB.R, t = LAB.t;
+    var V = I * R;
+    var H = I * I * R * t;
+
+    jlIout.textContent = n2(I);
+    jlRout.textContent = fmt(R);
+    jlTout.textContent = fmt(t);
+    jlV.textContent = fmt(V);
+    jlH.textContent = fmt(H);
+
+    jlEq1.innerHTML = '(' + n2(I) + ')\u00B2 \u00D7 ' + fmt(R) + ' \u00D7 ' + fmt(t) + ' = <b>' + fmt(H) + ' J</b>';
+    jlEq2.innerHTML = '(' + fmt(V) + '\u00B2 / ' + fmt(R) + ') \u00D7 ' + fmt(t) + ' = <b>' + fmt(H) + ' J</b>';
+    jlEq3.innerHTML = fmt(V) + ' \u00D7 ' + n2(I) + ' \u00D7 ' + fmt(t) + ' = <b>' + fmt(H) + ' J</b>';
+
+    var pct = Math.min(100, (H / 3.6e6) * 100);
+    jlGauge.style.width = pct + '%';
+    jlKj.textContent = (H / 1000).toFixed(1) + ' kJ \u00B7 ' + pct.toFixed(1) + '% of a unit';
+
+    drawCurve();
+  }
+
+  function drawCurve() {
+    var svg = $('#jlCurve');
+    if (!svg) return;
+
+    var W = 440, HT = 190;
+    var padL = 52, padR = 16, padT = 16, padB = 34;
+    var Imax = 5;
+    var R = LAB.R, t = LAB.t, ImaxH = Imax * Imax * R * t;
+
+    function x(i) { return padL + (i / Imax) * (W - padL - padR); }
+    function y(h) { return HT - padB - (h / ImaxH) * (HT - padT - padB); }
+
+    var d = '', area = '';
+    for (var k = 0; k <= 100; k++) {
+      var ii = (Imax * k) / 100;
+      var px = x(ii).toFixed(1);
+      var py = y(ii * ii * R * t).toFixed(1);
+      d += (k === 0 ? 'M' : 'L') + px + ' ' + py + ' ';
+      area += (k === 0 ? 'M' + padL + ' ' + (HT - padB) + ' L' : 'L') + px + ' ' + py + ' ';
+    }
+    area += 'L' + x(Imax).toFixed(1) + ' ' + (HT - padB) + ' Z';
+
+    var grid = '';
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + (g / 4) * (HT - padT - padB);
+      var val = ImaxH * (1 - g / 4);
+      grid += '<line class="grid-line" x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '"/>';
+      grid += '<text class="axis-text" x="' + (padL - 8) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end">' + shortNum(val) + '</text>';
+    }
+
+    var ticks = '';
+    for (var tx = 0; tx <= Imax; tx++) {
+      ticks += '<text class="axis-text" x="' + x(tx).toFixed(1) + '" y="' + (HT - padB + 15) + '" text-anchor="middle">' + tx + '</text>';
+    }
+
+    var I = LAB.I;
+    var mx = x(I).toFixed(1);
+    var my = y(I * I * R * t).toFixed(1);
+
+    svg.innerHTML =
+      grid +
+      '<path class="curve-area" d="' + area + '"/>' +
+      '<path class="curve" d="' + d + '"/>' +
+      '<circle class="marker" cx="' + mx + '" cy="' + my + '" r="4.5"/>' +
+      '<circle class="marker-ring" cx="' + mx + '" cy="' + my + '" r="9" opacity="0.45"/>' +
+      ticks +
+      '<text class="axis-text" x="' + (W - padR) + '" y="' + (HT - 4) + '" text-anchor="end">CURRENT I (A)</text>' +
+      '<text class="axis-text" x="' + padL + '" y="11">HEAT H (J)</text>';
+  }
+
+  if (jlI) {
+    [jlI, jlR, jlT].forEach(function (el) { el.addEventListener('input', labUpdate); });
+    labUpdate();
+  }
+
+  /* ----------------------------------------------------------
+     05 — Rating decoder
+     ---------------------------------------------------------- */
+  var RATING_TEXT = {
+    w: '<b>750 W &mdash; rated power.</b> The appliance consumes electrical energy at the rate of 750 joules per second, <em>specifically when operated at its rated voltage</em> of 230 V.',
+    hz: '<b>50 Hz &mdash; supply frequency.</b> The alternating current in the Indian domestic mains reverses 50 times a second. Appliances are designed around this frequency.',
+    v: '<b>230 V &mdash; rated voltage.</b> The standard domestic supply voltage in India. Connect the appliance to a lower voltage and its output falls with V&sup2;; connect it to a higher one and the element may burn out.'
+  };
+
+  var ratingParts = $$('.rating-part');
+  var ratingOut = $('#ratingOut');
+
+  function showRating(key) {
+    if (!ratingOut) return;
+    ratingOut.innerHTML = RATING_TEXT[key] || '';
+    ratingParts.forEach(function (p) {
+      p.classList.toggle('active', p.getAttribute('data-rating') === key);
+    });
+  }
+
+  ratingParts.forEach(function (p) {
+    p.addEventListener('click', function () { showRating(p.getAttribute('data-rating')); });
+  });
+  showRating('w');
+
+  /* ----------------------------------------------------------
+     05 — Watt bars
+     ---------------------------------------------------------- */
+  var WATTS = [
+    { name: 'LED bulb', p: 9 },
+    { name: 'Laptop', p: 40 },
+    { name: 'Fan', p: 60 },
+    { name: 'Projector', p: 100 }
+  ];
+  var wattList = $('#wattList');
+  if (wattList) {
+    var whtml = '';
+    WATTS.forEach(function (w) {
+      whtml +=
+        '<div class="watt-row">' +
+          '<div class="watt-name">' + w.name + '</div>' +
+          '<div class="watt-track"><div class="watt-fill" style="width:' + ((w.p / 100) * 100) + '%"></div></div>' +
+          '<div class="watt-val">' + w.p + ' W = ' + w.p + ' J</div>' +
+        '</div>';
+    });
+    wattList.innerHTML = whtml;
+  }
+
+  /* ----------------------------------------------------------
+     06 — Joule / kWh converter
+     ---------------------------------------------------------- */
+  var jouleIn = $('#jouleIn');
+  var kwhIn = $('#kwhIn');
+  var KWH_IN_J = 3600000;
+  var syncing = false;
+
+  if (jouleIn && kwhIn) {
+    jouleIn.addEventListener('input', function () {
+      if (syncing) return;
+      syncing = true;
+      var j = parseFloat(jouleIn.value);
+      kwhIn.value = isFinite(j) ? (j / KWH_IN_J).toFixed(4).replace(/\.?0+$/, '') : '';
+      syncing = false;
+    });
+    kwhIn.addEventListener('input', function () {
+      if (syncing) return;
+      syncing = true;
+      var u = parseFloat(kwhIn.value);
+      jouleIn.value = isFinite(u) ? Math.round(u * KWH_IN_J) : '';
+      syncing = false;
+    });
+  }
+
+  /* ----------------------------------------------------------
+     06 — Energy audit calculator
+     ---------------------------------------------------------- */
+  var auditBody = $('#auditBody');
+  var auditRate = $('#auditRate');
+  var auditRateOut = $('#auditRateOut');
+  var auditDay = $('#auditDay');
+  var auditMonth = $('#auditMonth');
+  var auditCost = $('#auditCost');
+  var auditJoules = $('#auditJoules');
+  var addRowBtn = $('#addRowBtn');
+
+  var DEFAULTS = [
+    { name: 'LED bulb', w: 9, h: 5, q: 4 },
+    { name: 'Ceiling fan', w: 60, h: 6, q: 3 },
+    { name: 'Laptop', w: 40, h: 4, q: 1 },
+    { name: 'Electric iron', w: 1000, h: 0.5, q: 1 },
+    { name: 'Electric kettle', w: 1100, h: 0.3, q: 1 }
+  ];
+
+  function makeRow(data) {
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input type="text" class="a-name" value="' + String(data.name).replace(/"/g, '&quot;') + '"></td>' +
+      '<td><input type="number" class="a-w" min="0" step="1" value="' + data.w + '"></td>' +
+      '<td><input type="number" class="a-h" min="0" step="0.1" value="' + data.h + '"></td>' +
+      '<td><input type="number" class="a-q" min="0" step="1" value="' + data.q + '"></td>' +
+      '<td class="calc a-out">0.00</td>' +
+      '<td><button class="del" type="button" title="Remove">&times;</button></td>';
+
+    tr.querySelector('.del').addEventListener('click', function () {
+      tr.parentNode.removeChild(tr);
+      recalcAudit();
+    });
+    return tr;
+  }
+
+  function recalcAudit() {
+    if (!auditBody) return;
+    var rate = parseFloat(auditRate.value) || 0;
+    auditRateOut.textContent = '\u20B9' + rate.toFixed(2);
+
+    var totalKwh = 0;
+    $$('tr', auditBody).forEach(function (tr) {
+      var w = parseFloat(tr.querySelector('.a-w').value) || 0;
+      var h = parseFloat(tr.querySelector('.a-h').value) || 0;
+      var q = parseFloat(tr.querySelector('.a-q').value) || 0;
+      var kwh = (w * h * q * 30) / 1000;
+      tr.querySelector('.a-out').textContent = kwh.toFixed(2);
+      totalKwh += kwh;
+    });
+
+    auditMonth.textContent = totalKwh.toFixed(1);
+    auditCost.textContent = '\u20B9' + Math.round(totalKwh * rate).toLocaleString('en-US');
+    auditDay.textContent = 'Daily: ' + (totalKwh / 30).toFixed(2) + ' units';
+    auditJoules.textContent = 'Energy: ' + shortNum(totalKwh * KWH_IN_J) + ' J';
+  }
+
+  if (auditBody) {
+    DEFAULTS.forEach(function (d) { auditBody.appendChild(makeRow(d)); });
+
+    auditBody.addEventListener('input', recalcAudit);
+    auditBody.addEventListener('change', recalcAudit);
+    auditRate.addEventListener('input', recalcAudit);
+
+    addRowBtn.addEventListener('click', function () {
+      var tr = makeRow({ name: 'New appliance', w: 100, h: 1, q: 1 });
+      auditBody.appendChild(tr);
+      recalcAudit();
+      var input = tr.querySelector('.a-name');
+      if (input) { input.focus(); input.select(); }
+    });
+
+    recalcAudit();
+  }
+
+  /* ----------------------------------------------------------
+     07 — Problem accordions
+     ---------------------------------------------------------- */
+  var problemEls = $$('.problem');
+  problemEls.forEach(function (p) {
+    var btn = $('.problem-btn', p);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      p.classList.toggle('open');
+    });
+  });
+
+  var revealAllBtn = $('#revealAll');
+  if (revealAllBtn) {
+    revealAllBtn.addEventListener('click', function () {
+      var anyClosed = problemEls.some(function (p) { return !p.classList.contains('open'); });
+      problemEls.forEach(function (p) { p.classList.toggle('open', anyClosed); });
+      revealAllBtn.textContent = anyClosed ? 'Hide all' : 'Reveal all';
+    });
+  }
+
+  /* ----------------------------------------------------------
+     08 — Conservation checklist
+     ---------------------------------------------------------- */
+  var checkInputs = $$('#checklist input[type="checkbox"]');
+  var checkCount = $('#checkCount');
+  checkInputs.forEach(function (c) {
+    c.addEventListener('change', function () {
+      var n = checkInputs.filter(function (x) { return x.checked; }).length;
+      if (checkCount) checkCount.textContent = n;
+    });
+  });
+
+  /* ----------------------------------------------------------
+     09 — Quiz
+     ---------------------------------------------------------- */
+  var QUIZ = [
+    {
+      q: 'Which appliance uses the mechanical effect of electric current as its principal effect?',
+      a: ['Electric iron', 'LED bulb', 'Mixie', 'Electric kettle'],
+      c: 2,
+      why: 'A mixie exists to rotate its blades. Sound and motor heat are incidental conversions.'
+    },
+    {
+      q: 'Nichrome, used for heating elements, is an alloy of which three metals?',
+      a: ['Nickel, Chromium, Iron', 'Nickel, Copper, Zinc', 'Chromium, Aluminium, Iron', 'Silver, Copper, Iron'],
+      c: 0,
+      why: 'Nichrome = Ni + Cr + Fe. It resists oxidation, survives red-hot operation, and has high resistivity.'
+    },
+    {
+      q: 'If the current through a conductor is doubled, the heat produced becomes:',
+      a: ['Twice as much', 'Four times as much', 'Half as much', 'Unchanged'],
+      c: 1,
+      why: 'H = I\u00B2Rt. Doubling I multiplies H by 2\u00B2 = 4.'
+    },
+    {
+      q: 'One kilowatt-hour is equal to:',
+      a: ['3.6 \u00D7 10\u2075 J', '3.6 \u00D7 10\u2076 J', '1,000 J', '3,600 J'],
+      c: 1,
+      why: '1 kWh = 1000 W \u00D7 3600 s = 3,600,000 J = 3.6 \u00D7 10\u2076 J.'
+    },
+    {
+      q: 'Under a constant supply voltage, halving the resistance of a heating element causes the heat produced per second to:',
+      a: ['Halve', 'Double', 'Stay the same', 'Fall to one quarter'],
+      c: 1,
+      why: 'H = (V\u00B2/R)t. At constant V, reducing R increases current and heat; halving R doubles H per unit time.'
+    },
+    {
+      q: 'Which unit is used to rate the total capacity of a UPS system or generator?',
+      a: ['Watt (W)', 'Joule (J)', 'Volt-ampere (VA)', 'Ohm (\u03A9)'],
+      c: 2,
+      why: 'W and kW describe active power consumed by appliances; VA and kVA describe capacity delivered by generating or backup equipment.'
+    },
+    {
+      q: 'In the nichrome-versus-aluminium experiment, which paper strip singes first and why?',
+      a: ['Aluminium \u2014 it has higher resistivity', 'Nichrome \u2014 it has higher resistance', 'Both at the same instant', 'Neither \u2014 the current is too low'],
+      c: 1,
+      why: 'Both wires carry the same current for the same time, but nichrome\u2019s far higher resistance means it generates far more heat.'
+    },
+    {
+      q: 'An 1100 W appliance runs for 2 hours. Its energy consumption is:',
+      a: ['1.1 units', '2.2 units', '22 units', '1100 units'],
+      c: 1,
+      why: '(1100 \u00D7 2) / 1000 = 2.2 kWh = 2.2 units, which equals 7,920,000 J.'
+    }
+  ];
+
+  var quizWrap = $('#quizWrap');
+  var quizScore = $('#quizScore');
+  var quizReset = $('#quizReset');
+  var answered = [];
+  var score = 0;
+
+  function buildQuiz() {
+    if (!quizWrap) return;
+    quizWrap.innerHTML = '';
+    answered = [];
+    score = 0;
+    if (quizScore) quizScore.textContent = '0';
+
+    QUIZ.forEach(function (item, qi) {
+      var wrap = document.createElement('div');
+      wrap.className = 'quiz-item';
+
+      var qHTML = '<div class="quiz-q"><span class="q-n">' + (qi + 1 < 10 ? '0' : '') + (qi + 1) + '</span><span>' + item.q + '</span></div>';
+      var optsHTML = '<div class="quiz-opts">';
+      item.a.forEach(function (opt, oi) {
+        optsHTML += '<button class="opt" type="button" data-q="' + qi + '" data-o="' + oi + '">' + opt + '</button>';
+      });
+      optsHTML += '</div>';
+
+      wrap.innerHTML = qHTML + optsHTML +
+        '<div class="quiz-why" id="why-' + qi + '">' + item.why + '</div>';
+
+      quizWrap.appendChild(wrap);
+    });
+
+    $$('.opt', quizWrap).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var qi = parseInt(btn.getAttribute('data-q'), 10);
+        var oi = parseInt(btn.getAttribute('data-o'), 10);
+        if (answered[qi]) return;
+        answered[qi] = true;
+
+        var item = QUIZ[qi];
+        var siblings = $$('.opt[data-q="' + qi + '"]', quizWrap);
+        siblings.forEach(function (s) { s.disabled = true; });
+
+        if (oi === item.c) {
+          btn.classList.add('correct');
+          score++;
+          if (quizScore) quizScore.textContent = String(score);
+        } else {
+          btn.classList.add('wrong');
+          if (siblings[item.c]) siblings[item.c].classList.add('correct');
+        }
+
+        var why = $('#why-' + qi);
+        if (why) why.classList.add('show');
+      });
+    });
+  }
+
+  if (quizReset) {
+    quizReset.addEventListener('click', function () { buildQuiz(); });
+  }
+  buildQuiz();
+
+})();
+</script>
+</body>
+</html>
